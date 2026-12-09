@@ -1,0 +1,171 @@
+@import "tailwindcss";
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #fafafa;
+  color: #1e293b;
+  -webkit-font-smoothing: antialiased;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -7px, 0);
+  }
+}
+
+@keyframes glowPulse {
+  0%,
+  100% {
+    opacity: 0.72;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes petalScatter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -28px, 0) rotate(0deg) scale(0.82);
+  }
+  18% {
+    opacity: 0.9;
+  }
+  75% {
+    opacity: 0.72;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--drift-x, 36px), 78vh, 0)
+      rotate(var(--petal-rot, 160deg)) scale(1.02);
+  }
+}
+
+@keyframes puzzlePieceOut {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+  28% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(0.96);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--puzzle-x, 0px), var(--puzzle-y, -68px), 0)
+      rotate(var(--puzzle-rot, 14deg)) scale(0.62);
+  }
+}
+
+@keyframes puzzleDust {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0.45);
+  }
+  25% {
+    opacity: 0.9;
+    transform: translate3d(
+        calc(var(--dust-x, 40px) * 0.25),
+        calc(var(--dust-y, -40px) * 0.25),
+        0
+      )
+      scale(1.1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--dust-x, 40px), var(--dust-y, -40px), 0)
+      scale(0.2);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-fade-up-delay-1 {
+  animation: fadeUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+}
+
+.animate-fade-up-delay-2 {
+  animation: fadeUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+}
+
+.animate-fade-up-delay-3 {
+  animation: fadeUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
+}
+
+.animate-float-slow {
+  animation: floatSlow 6.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-glow-pulse {
+  animation: glowPulse 7s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-petal-scatter {
+  animation: petalScatter var(--petal-duration, 5.2s)
+    cubic-bezier(0.22, 1, 0.36, 1) var(--petal-delay, 0s) forwards;
+  will-change: transform, opacity;
+}
+
+.animate-puzzle-out {
+  animation: puzzlePieceOut 1.65s cubic-bezier(0.16, 1, 0.3, 1)
+    var(--puzzle-delay, 260ms) both;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
+.animate-puzzle-dust {
+  animation: puzzleDust var(--dust-duration, 1.7s)
+    cubic-bezier(0.16, 1, 0.3, 1) var(--dust-delay, 300ms) both;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
+/* Efek lembaran buku terbuka dengan lengkungan halaman kiri-kanan */
+.book-spread-surface {
+  background:
+    radial-gradient(
+      120% 95% at 50% 0%,
+      rgba(255, 255, 255, 0.96) 0%,
+      rgba(255, 251, 235, 0.88) 58%,
+      rgba(254, 243, 199, 0.55) 100%
+    );
+  box-shadow:
+    inset 0 2px 6px rgba(255, 255, 255, 0.9),
+    inset 0 -10px 22px rgba(217, 119, 6, 0.08),
+    0 18px 40px -18px rgba(15, 23, 42, 0.14);
+}
+
+.book-spine-crease {
+  background: linear-gradient(
+    90deg,
+    rgba(120, 53, 15, 0) 0%,
+    rgba(120, 53, 15, 0.08) 35%,
+    rgba(190, 24, 93, 0.14) 50%,
+    rgba(120, 53, 15, 0.08) 65%,
+    rgba(120, 53, 15, 0) 100%
+  );
+}
